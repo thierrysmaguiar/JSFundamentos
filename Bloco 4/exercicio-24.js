@@ -13,9 +13,9 @@ let rendi_mes
 
 let total
 
-for (let i = 0; i < meses_totais; i++) {
+for (let i = 1; i <= meses_totais; i++) {
 
-    if (i === 0) {
+    if (i === 1) {
         
         // redimento do primeiro mês
         rendi_mes = rendi * depo_mensal
@@ -27,7 +27,7 @@ for (let i = 0; i < meses_totais; i++) {
 
         console.log(`Mês ${i} - R$ ${total.toFixed(2)}`)
 
-    } else if (i > 0) {
+    } else if (i > 1) {
 
         // soma do que já tem, com depósito mensal
         let total_depo = total + depo_mensal
@@ -49,4 +49,4 @@ for (let i = 0; i < meses_totais; i++) {
 
     let rendi_final = total - depo_mensal
 
-    console.log(`Valor inicial: ${depo_mensal}\nValor final: ${total.toFixed(2)}\nRendimento ao mês: ${rendi}\nTotal rendimento final: ${rendi_final.toFixed(2)}`)
+    console.log(`Valor inicial: R$ ${depo_mensal.toFixed(2)}\nValor final: R$ ${total.toFixed(2)}\nRendimento ao mês: R$ ${rendi}\nTotal rendimento final: R$ ${rendi_final.toFixed(2)}`)
