@@ -1,276 +1,159 @@
-// **30. Desafio integrador: máquina de snacks.**
+//  // **30. Desafio integrador: máquina de snacks.**
 
-// | Código |   Produto    |  Preço  | Estoque |
-// |  ---   |      ---     |   ---   |   ---   |
-// | A1     |   Água       | R$ 3,50 |    3    |
-// | A2     | Refrigerante | R$ 6,00 |    2    |
-// | B1     |  Salgadinho  | R$ 7,50 |    2    |
-// | B2     |  Chocolate   | R$ 5,00 |    1    |
+// // | Código |   Produto    |  Preço  | Estoque |
+// // |  ---   |      ---     |   ---   |   ---   |
+// // | A1     |   Água       | R$ 3,50 |    3    |
+// // | A2     | Refrigerante | R$ 6,00 |    2    |
+// // | B1     |  Salgadinho  | R$ 7,50 |    2    |
+// // | B2     |  Chocolate   | R$ 5,00 |    1    |
 
-// A máquina fica ligada até o usuário digitar `sair`.
-// A cada compra: escolher o produto (`switch`),
-// inserir dinheiro até cobrir o preço (`while`),
-// calcular o troco e baixar o estoque.
-// Produto esgotado não pode ser vendido.
-// Ao desligar, exiba o faturamento total e quantas vendas foram feitas.
+// // A máquina fica ligada até o usuário digitar `sair`.
+// // A cada compra: escolher o produto (`switch`),
+// // inserir dinheiro até cobrir o preço (`while`),
+// // calcular o troco e baixar o estoque.
+// // Produto esgotado não pode ser vendido.
+// // Ao desligar, exiba o faturamento total e quantas vendas foram feitas.
 
-let A1_ = 3
-let A2_ = 2
-let B1_ = 2
-let B2_ = 1
-
-let final
-
-let Jubilo
-
+let produto
+let preço
+let estoque
+let pagamento
 let troco
+let total
 
-        let snacks_machine1 = prompt(`Bem vindo á Máquina de Snacks!\nSelecione o Código do produto desejado:\nA1-Água R$ 3.50\nA2-Refrigerante R$ 6.00\nB1-Salgadinho R$ 7.50\nB2-Chocolate R$ 5.00\nSe desejar encerrar o serviço, insira "sair"`)
+let faturamento_total = 0.00
 
-        const snacks_machine = snacks_machine1.toUpperCase()
+let final_while
 
-        switch (snacks_machine) {
-            case "A1":
-                Jubilo = A1_
+let A1_estoque = 3
+let A2_estoque = 2
+let B1_estoque = 2
+let B2_estoque = 1
 
-                break;
-            case "A2":
-                Jubilo = A2_
+let snacks_machine = ""
 
-                break;
-            case "B1":
-                Jubilo = B1_
+while (snacks_machine != "SAIR") {
+    
+    let snacks_machine1 = prompt(`Bem vindo á Máquina de Snacks!\nSelecione o Código do produto desejado:\nA1-Água R$ 3.50\nA2-Refrigerante R$ 6.00\nB1-Salgadinho R$ 7.50\nB2-Chocolate R$ 5.00\nSe desejar encerrar o serviço, insira "sair"`)
+    
+        if (snacks_machine1 != undefined && snacks_machine1 != null) {
+            snacks_machine = snacks_machine1.toUpperCase()
 
-                break;
-            case "B2":
-                Jubilo = B2_
-               
-                break;
-            default:
-                Jubilo = "SAIR"
-                break;
+        } else {
+            console.log("Fora feito CANCELAMENTO, de Reload para nova tentativa")
+            break
+
         }
-
-        while (Jubilo != "SAIR") {
-
-            if (Jubilo > 0) {
-
-                switch (Jubilo) {
-                    case A1_:
-                        
-                        pagamento
-
-                            while (final != false) {
-                                
-                                pagamento = parseFloat(prompt("Escolheu água de R$ 3.50\nPor favor insira o respectivo valor:"))
-
-                                if (pagamento === 3.50) {
-                                    
-                                    console.log("Pagamento efetuado com sucesso")
-                                    alert("Pagamento efetuado com sucesso")
-
-                                    A1_--
-
-                                    pagamento = false
-
-                                } else if (pagamento > 3.50) {
-                                    
-                                    troco = (pagamento - 3.50).toFixed(2)
-
-                                    console.log("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-                                    alert("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-
-                                    A1_--
-
-                                    pagamento = false
-
-                                } else if (pagamento != Number && pagamento < 3.50) {
-
-                                    console.log("Valor incorreto, tente novamente")
-                                    alert("Valor incorreto, tente novamente")
-                                    
-                                }
-
-                            }
-
-                        break;
-                    case A2_:
-
-                        pagamento
-
-                            while (final != false) {
-                                
-                                pagamento = parseFloat(prompt("Escolheu refrigerante de R$ 6.00\nPor favor insira o respectivo valor:"))
-
-                                if (pagamento === 6.00) {
-                                    
-                                    console.log("Pagamento efetuado com sucesso")
-                                    alert("Pagamento efetuado com sucesso")
-
-                                    A2_--
-
-                                    pagamento = false
-
-                                } else if (pagamento > 6.00) {
-                                    
-                                    troco = (pagamento - 6.00).toFixed(2)
-
-                                    console.log("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-                                    alert("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-
-                                    A2_--
-
-                                    pagamento = false
-
-                                } else if (pagamento != Number && pagamento < 6.00) {
-
-                                    console.log("Valor incorreto, tente novamente")
-                                    alert("Valor incorreto, tente novamente")
-
-                                }
-
-                            }
-
-                        break;
-                    case B1_:
-
-                        pagamento
-
-                                while (final != false) {
-                                
-                                pagamento = parseFloat(prompt("Escolheu salgadinho de R$ 7.50\nPor favor insira o respectivo valor:"))
-
-                                if (pagamento === 7.50) {
-                                    
-                                    console.log("Pagamento efetuado com sucesso")
-                                    alert("Pagamento efetuado com sucesso")
-
-                                    B1_--
-
-                                    pagamento = false
-
-                                } else if (pagamento > 7.50) {
-                                    
-                                    troco = (pagamento - 7.50).toFixed(2)
-
-                                    console.log("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-                                    alert("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-
-                                    B1_--
-
-                                    pagamento = false
-
-                                } else if (pagamento != Number && pagamento < 7.50) {
-
-                                    console.log("Valor incorreto, tente novamente")
-                                    alert("Valor incorreto, tente novamente")
-                                    
-                                }
-
-                            }
-
-                        break;
-                    case B2_:
-
-                        pagamento 
-
-                            while (final != false) {
-                                
-                                pagamento = parseFloat(prompt("Escolheu chocolate de R$ 5.00\nPor favor insira o respectivo valor:"))
-
-                                if (pagamento === 5.00) {
-                                    
-                                    console.log("Pagamento efetuado com sucesso")
-                                    alert("Pagamento efetuado com sucesso")
-
-                                    B2_--
-
-                                    pagamento = false
-
-                                } else if (pagamento > 5.00) {
-                                    
-                                    troco = (pagamento - 5.00).toFixed(2)
-
-                                    console.log("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-                                    alert("Pagamento efetuado com sucesso\nSeu troco é de R$ " + troco)
-
-                                    B2_--
-
-                                    pagamento = false
-
-                                } else if (pagamento != Number && pagamento < 5.00) {
-
-                                    console.log("Valor incorreto, tente novamente")
-                                    alert("Valor incorreto, tente novamente")
-
-                                }
-
-                            }
-
-                        break;
-                    default:
-                        
-                        console.log("Produto inválido, tente novamente")
-                        alert("Produto inválido, tente novamente")
-
-                        break;
-                }
-
-            } else if (Jubilo === 0 || Jubilo != Number) {
-                
-                console.log("O código inserido ou se encontra esgotado, ou é inexistente");
-                alert("O código inserido ou se encontra esgotado, ou é inexistente");
-                
-            }
-
-            final = 1
-
-            snacks_machine1 = prompt(`Bem vindo á Máquina de Snacks!\nSelecione o Código do produto desejado:\nA1-Água R$3.50\nA2-Refrigerante R$6.00\nB1-Salgadinho R$7.50\nB2-Chocolate R$ 5.00\nSe desejar encerrar o serviço, insira "sair"`)
 
             switch (snacks_machine) {
                 case "A1":
-                    Jubilo = A1_
+                    if (A1_estoque > 0) {   
+                        produto = "Água"
+                        preço = 3.50
+                        estoque = A1_estoque
+
+                    } else {
+                        console.log(`O produto está fora de estoque`)
+                        alert(`O produto está fora de estoque`)
+
+                    }
 
                     break;
                 case "A2":
-                    Jubilo = A2_
+                    if (A1_estoque > 0) {   
+                        produto = "Refrigerante"
+                        preço = 6.00
+                        estoque = A2_estoque
+
+                    } else {
+                        console.log(`O produto está fora de estoque`)
+                        alert(`O produto está fora de estoque`)
+
+                    }
 
                     break;
                 case "B1":
-                    Jubilo = B1_
+                    if (A1_estoque > 0) {   
+                        produto = "Salgadinho"                
+                        preço = 7.50
+                        estoque = B1_estoque
+
+                    } else {
+                        console.log(`O produto está fora de estoque`)
+                        alert(`O produto está fora de estoque`)
+
+                    }
 
                     break;
-                case "B2":
-                    Jubilo = B2_
-                
+                    case "B2":
+                    if (A1_estoque > 0) {   
+                        produto = "Chocolate"                
+                        preço = 5.00
+                        estoque = B2_estoque
+
+                    } else {
+                        console.log(`O produto está fora de estoque`)
+                        alert(`O produto está fora de estoque`)
+
+                    }
+
                     break;
-            
                 default:
-                    Jubilo = "sair"
                     break;
-
             }
 
+        while (final_while != 1) {
+
+            pagamento = parseFloat(prompt(`${produto} custa R$ ${preço.toFixed(2)}\nPor favor insira o valor correspondete:`))
+
+            if (pagamento > preço && estoque > 0) {
+                troco = pagamento - preço
+                console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
+                alert(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
+                
+                faturamento_total += preço
+                estoque--
+
+                final_while = 1
+
+            } else if (pagamento === preço && estoque > 0) { 
+                console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
+                alert(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
+                
+                faturamento_total += preço
+                estoque--
+
+                final_while = 1
+
+            } else {
+                console.log(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
+                alert(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
+
+            }
         }
 
-        console.log(`Desligamento bem sucedida, agradecemos sua preferência`)
-        alert(`Desligamento bem sucedida, agradecemos sua preferência`)
+        final_while = 0
+}
 
-    let Agua = 3 - A1_
-    let Refrigerante = 2 - A2_
-    let Salgadinho = 2 - B1_
-    let Chocolate = 1 - B2_
+        console.log(`Desligamento bem sucedido, agradecemos sua preferência`)
+        alert(`Desligamento bem sucedido, agradecemos sua preferência`)
 
-    let total = Agua + Refrigerante + Salgadinho + Chocolate
+    A1_estoque = 3 - A1_estoque
+    A2_estoque = 2 - A2_estoque
+    B1_estoque = 2 - B1_estoque
+    B2_estoque = 1 - B2_estoque
+
     
-    let Agua2 = Agua * 3.50
-    let Refrigerante2 = Refrigerante * 6.00
-    let Salgadinho2 = Salgadinho * 7.50
-    let Chocolate2 = Chocolate * 5.00
+    let Agua = A1_estoque * 3.50
+    let Refrigerante = A2_estoque * 6.00
+    let Salgadinho = B1_estoque * 7.50
+    let Chocolate = B2_estoque * 5.00
+    
+    total = A1_estoque + A2_estoque + B1_estoque + B2_estoque
 
-    let faturamento = (Agua2 + Refrigerante2 + Salgadinho2 + Chocolate2).toFixed(2)
+    faturamento_total = (Agua + Refrigerante + Salgadinho + Chocolate).toFixed(2)
 
-    console.log(`O faturamento total fora de: R$ ${faturamento}\n
+    console.log(`O faturamento total fora de: R$ ${faturamento_total}\n
     Foram vendidos:
     Água: ${Agua}
     Refrigerante: ${Refrigerante}
@@ -278,7 +161,7 @@ let troco
     Chocolate: ${Chocolate}
     Totalizando ${total} de Produtos vendidos`)
 
-    alert(`O faturamento total fora de: R$ ${faturamento}\n
+    alert(`O faturamento total fora de: R$ ${faturamento_total}\n
     Foram vendidos:
     Água: ${Agua}
     Refrigerante: ${Refrigerante}
