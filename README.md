@@ -1,3 +1,6 @@
+É necessário entrar no index.html do bloco em questão, e mudar o nome do main.js de exercicio que deseja testar
+isso claro tem de ser feito no src="" do index.html do bloco em que está o exercicio.js em questão
+
 ___________________________________________________________________________________________________________________________________
 
 Bloco 1: Variáveis, operadores e console =========================================================================================
