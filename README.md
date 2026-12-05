@@ -1,6 +1,23 @@
 É necessário entrar no index.html do bloco em questão, e mudar o nome do main.js de exercicio que deseja testar
 isso claro tem de ser feito no src="" do index.html do bloco em que está o exercicio.js em questão
 
+exemplo:
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSFundamentos</title>
+</head>
+<body>
+    <h1>Exercicios - JSFundamentos</h1>
+    <script src="exercicio-.js"></script>
+<!-- exemplo para funcionar: -->
+<!-- <script src="exercicio-24s"></script> -->
+<!-- claro tambem sendo necessário abrir o live server com no index.html em questão -->
+</body>
+</html>
 ___________________________________________________________________________________________________________________________________
 
 Bloco 1: Variáveis, operadores e console =========================================================================================
