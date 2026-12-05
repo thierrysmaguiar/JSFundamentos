@@ -17,13 +17,13 @@
 let produto
 let preço
 let estoque
+let final_while
 let pagamento
+let pagamento2
 let troco
-let total
+let total = 0
 
 let faturamento_total = 0.00
-
-let final_while
 
 let A1_estoque = 3
 let A2_estoque = 2
@@ -32,20 +32,20 @@ let B2_estoque = 1
 
 let snacks_machine = ""
 
-while (snacks_machine != "SAIR") {
+let snacks_machine1 = ""
+
+while (snacks_machine1 != "sair") {
     
-    let snacks_machine1 = prompt(`Bem vindo á Máquina de Snacks!\nSelecione o Código do produto desejado:\nA1-Água R$ 3.50\nA2-Refrigerante R$ 6.00\nB1-Salgadinho R$ 7.50\nB2-Chocolate R$ 5.00\nSe desejar encerrar o serviço, insira "sair"`)
+    snacks_machine1 = prompt(`Bem vindo á Máquina de Snacks!\nSelecione o Código do produto desejado:\nA1-Água R$ 3.50\nA2-Refrigerante R$ 6.00\nB1-Salgadinho R$ 7.50\nB2-Chocolate R$ 5.00\nSe desejar encerrar o serviço, insira "sair"`)
     
         if (snacks_machine1 != undefined && snacks_machine1 != null) {
             snacks_machine = snacks_machine1.toUpperCase()
 
-        } else {
-            console.log("Fora feito CANCELAMENTO, de Reload para nova tentativa")
-            break
-
-        }
-
-            switch (snacks_machine) {
+                switch (snacks_machine) {
+                case "SAIR":
+                    snacks_machine1 = "sair"
+                    
+                    break
                 case "A1":
                     if (A1_estoque > 0) {   
                         produto = "Água"
@@ -58,9 +58,9 @@ while (snacks_machine != "SAIR") {
 
                     }
 
-                    break;
+                    break
                 case "A2":
-                    if (A1_estoque > 0) {   
+                    if (A2_estoque > 0) {   
                         produto = "Refrigerante"
                         preço = 6.00
                         estoque = A2_estoque
@@ -71,9 +71,9 @@ while (snacks_machine != "SAIR") {
 
                     }
 
-                    break;
+                    break
                 case "B1":
-                    if (A1_estoque > 0) {   
+                    if (B1_estoque > 0) {   
                         produto = "Salgadinho"                
                         preço = 7.50
                         estoque = B1_estoque
@@ -84,9 +84,9 @@ while (snacks_machine != "SAIR") {
 
                     }
 
-                    break;
+                    break
                     case "B2":
-                    if (A1_estoque > 0) {   
+                    if (B2_estoque > 0) {   
                         produto = "Chocolate"                
                         preço = 5.00
                         estoque = B2_estoque
@@ -97,42 +97,92 @@ while (snacks_machine != "SAIR") {
 
                     }
 
-                    break;
+                    break
                 default:
-                    break;
+                    break
             }
 
-        while (final_while != 1) {
+            if (estoque > 0) {
 
-            pagamento = parseFloat(prompt(`${produto} custa R$ ${preço.toFixed(2)}\nPor favor insira o valor correspondete:`))
+                while (final_while != 1) {
 
-            if (pagamento > preço && estoque > 0) {
-                troco = pagamento - preço
-                console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
-                alert(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
-                
-                faturamento_total += preço
-                estoque--
+                    pagamento = parseFloat(prompt(`${produto} custa R$ ${preço.toFixed(2)}\nPor favor insira o valor correspondete:\n\nEm caso de desistência clique em Cancelar`))
 
-                final_while = 1
+                    pagamento2 = String(pagamento)
 
-            } else if (pagamento === preço && estoque > 0) { 
-                console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
-                alert(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
-                
-                faturamento_total += preço
-                estoque--
+                    if (pagamento > preço) {
+                        troco = pagamento - preço
+                        console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
+                        alert(`R$ ${preço.toFixed(2)} de valor cobrado\nSeu troco é de R$ ${troco.toFixed(2)}\nCompra realizada com sucesso!`)
+                        
+                        faturamento_total += preço
+                        
+                            switch (snacks_machine) {
+                                case "A1":
+                                    A1_estoque--        
+                                    break;
+                                case "A2":
+                                    A2_estoque--
+                                    break;
+                                case "B1":
+                                    B1_estoque--
+                                    break;
+                                case "B2":
+                                    B2_estoque--
+                                    break;
+                                default:
+                                    break;
+                            }
 
-                final_while = 1
+                        final_while = 1
 
-            } else {
-                console.log(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
-                alert(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
+                    } else if (pagamento === preço) { 
+                        console.log(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
+                        alert(`R$ ${preço.toFixed(2)} de valor cobrado\nCompra realizada com sucesso!`)
+                        
+                        faturamento_total += preço
+                        
+                            switch (snacks_machine) {
+                                case "A1":
+                                    A1_estoque--        
+                                    break;
+                                case "A2":
+                                    A2_estoque--
+                                    break;
+                                case "B1":
+                                    B1_estoque--
+                                    break;
+                                case "B2":
+                                    B2_estoque--
+                                    break;
+                                default:
+                                    break;
+                            }
 
+                        final_while = 1
+
+                    } else if (pagamento2 === "NaN") {
+                    
+                        final_while = 1
+
+                    } else {
+                        console.log(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
+                        alert(`Pagamento inválido ou incorreto\nPor favor tente novamento`)
+
+                    }
+                }
             }
+
+            estoque = 0
+            final_while = 0
+
+        } else if (snacks_machine1 === null) {
+
+            console.log(`Foi feito o Reload da página\n(As informações foram restadas)`);
+            alert(`Foi feito o Reload da página\n(As informações foram restadas)`)
+
         }
 
-        final_while = 0
 }
 
         console.log(`Desligamento bem sucedido, agradecemos sua preferência`)
@@ -142,7 +192,6 @@ while (snacks_machine != "SAIR") {
     A2_estoque = 2 - A2_estoque
     B1_estoque = 2 - B1_estoque
     B2_estoque = 1 - B2_estoque
-
     
     let Agua = A1_estoque * 3.50
     let Refrigerante = A2_estoque * 6.00
@@ -151,20 +200,6 @@ while (snacks_machine != "SAIR") {
     
     total = A1_estoque + A2_estoque + B1_estoque + B2_estoque
 
-    faturamento_total = (Agua + Refrigerante + Salgadinho + Chocolate).toFixed(2)
-
-    console.log(`O faturamento total fora de: R$ ${faturamento_total}\n
-    Foram vendidos:
-    Água: ${Agua}
-    Refrigerante: ${Refrigerante}
-    Salgadinho: ${Salgadinho}
-    Chocolate: ${Chocolate}
-    Totalizando ${total} de Produtos vendidos`)
-
-    alert(`O faturamento total fora de: R$ ${faturamento_total}\n
-    Foram vendidos:
-    Água: ${Agua}
-    Refrigerante: ${Refrigerante}
-    Salgadinho: ${Salgadinho}
-    Chocolate: ${Chocolate}
-    Totalizando ${total} de Produtos vendidos`)
+    console.log(`Foram vendidos:\nÁgua: ${A1_estoque} vendidas -> R$ ${Agua.toFixed(2)}\nRefrigerante: ${A2_estoque} vendidas -> R$ ${Refrigerante.toFixed(2)}\nSalgadinho: ${B1_estoque} vendidas -> R$ ${Salgadinho.toFixed(2)}\nChocolate: ${B2_estoque} vendidas -> R$ ${Chocolate.toFixed(2)}\n\nTotalizando ${total} de Produtos vendidos\nE faturamento Total R$ ${faturamento_total.toFixed(2)}`)
+    
+    alert(`Foram vendidos:\nÁgua: ${A1_estoque} vendidas -> R$ ${Agua.toFixed(2)}\nRefrigerante: ${A2_estoque} vendidas -> R$ ${Refrigerante.toFixed(2)}\nSalgadinho: ${B1_estoque} vendidas -> R$ ${Salgadinho.toFixed(2)}\nChocolate: ${B2_estoque} vendidas -> R$ ${Chocolate.toFixed(2)}\n\nTotalizando ${total} de Produtos vendidos\nE faturamento Total R$ ${faturamento_total.toFixed(2)}`)
